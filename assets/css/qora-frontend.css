@@ -1,0 +1,419 @@
+/* Qora Accessibility & Cookie - Lightweight Vanilla CSS */
+#qora-ac-root {
+  --qora-bg: #ffffff;
+  --qora-surface: #f8fafc;
+  --qora-text: #0f172a;
+  --qora-muted: #475569;
+  --qora-border: #e2e8f0;
+  --qora-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--qora-text);
+}
+
+#qora-ac-root.qora-theme-dark {
+  --qora-bg: #0f172a;
+  --qora-surface: #1e293b;
+  --qora-text: #f8fafc;
+  --qora-muted: #94a3b8;
+  --qora-border: #334155;
+  --qora-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  #qora-ac-root.qora-theme-auto {
+    --qora-bg: #0f172a;
+    --qora-surface: #1e293b;
+    --qora-text: #f8fafc;
+    --qora-muted: #94a3b8;
+    --qora-border: #334155;
+    --qora-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+}
+
+#qora-ac-root *, #qora-ac-root *::before, #qora-ac-root *::after {
+  box-sizing: border-box;
+}
+
+.qora-a11y-trigger {
+  position: fixed;
+  bottom: 20px;
+  z-index: 999990;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #D4AF37;
+  background: var(--qora-dark, #212121);
+  color: #D4AF37;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--qora-shadow);
+  transition: transform 0.15s ease;
+}
+.qora-a11y-trigger:hover { transform: scale(1.06); }
+.qora-a11y-trigger:focus-visible { outline: 3px solid #d4af37; outline-offset: 2px; }
+.qora-pos-bottom-right { right: 20px; }
+.qora-pos-bottom-left { left: 20px; }
+
+#qora-ac-root.qora-has-cookie .qora-a11y-trigger.qora-pos-bottom-left { bottom: 72px; }
+#qora-ac-root.qora-has-cookie .qora-a11y-panel.qora-pos-bottom-left { bottom: 134px; }
+
+@media (min-width: 769px) {
+  #qora-ac-root.qora-hide-desktop .qora-a11y-trigger,
+  #qora-ac-root.qora-hide-desktop .qora-a11y-panel { display: none !important; }
+}
+@media (max-width: 768px) {
+  #qora-ac-root.qora-hide-mobile .qora-a11y-trigger,
+  #qora-ac-root.qora-hide-mobile .qora-a11y-panel { display: none !important; }
+}
+
+.qora-a11y-panel {
+  position: fixed;
+  bottom: 82px;
+  z-index: 999992;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  background: var(--qora-bg);
+  color: var(--qora-text);
+  border: 1px solid var(--qora-border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--qora-shadow);
+  transition: width 0.15s ease;
+}
+.qora-a11y-panel.qora-oversized {
+  width: 440px;
+  padding: 18px;
+}
+.qora-a11y-panel.qora-oversized .qora-a11y-opt {
+  padding: 14px 10px;
+  font-size: 13px;
+}
+.qora-a11y-panel.qora-oversized .qora-opt-ico {
+  font-size: 20px;
+}
+.qora-a11y-panel[hidden] { display: none; }
+
+.qora-oversized-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--qora-muted);
+  cursor: pointer;
+  user-select: none;
+}
+.qora-profiles-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.qora-profile-chip {
+  flex: 1 1 auto;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--qora-surface);
+  color: var(--qora-text);
+  border: 1px solid var(--qora-border);
+  cursor: pointer;
+}
+.qora-profile-chip:hover { border-color: #D4AF37; }
+.qora-profile-chip.is-active {
+  background: var(--qora-dark, #212121);
+  border-color: #D4AF37;
+  color: #D4AF37;
+}
+
+.qora-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.qora-panel-title { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.qora-brand-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--qora-dark, #212121);
+  color: #D4AF37;
+  border: 1px solid #D4AF37;
+}
+.qora-icon-btn {
+  background: transparent;
+  border: 1px solid var(--qora-border);
+  color: var(--qora-text);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qora-a11y-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.qora-a11y-opt {
+  background: var(--qora-surface);
+  color: var(--qora-text);
+  border: 1px solid var(--qora-border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color 0.15s, background 0.15s;
+}
+.qora-a11y-opt:hover { border-color: #D4AF37; }
+.qora-a11y-opt.is-active {
+  background: var(--qora-dark, #212121);
+  border-color: #D4AF37;
+  color: #D4AF37;
+}
+.qora-opt-ico { font-size: 16px; font-weight: 700; }
+.qora-opt-txt em { font-style: normal; opacity: 0.85; font-size: 11px; }
+
+.qora-panel-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--qora-border);
+}
+
+.qora-btn-primary, .qora-btn-secondary, .qora-btn-ghost {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.qora-btn-primary {
+  background: var(--qora-accent, #2563eb);
+  color: #ffffff;
+  border-color: var(--qora-accent, #2563eb);
+}
+.qora-btn-primary:hover { filter: brightness(0.95); }
+.qora-btn-secondary { background: var(--qora-surface); color: var(--qora-text); border-color: var(--qora-border); }
+.qora-btn-ghost { background: transparent; color: var(--qora-muted); text-decoration: underline; }
+.qora-link { color: var(--qora-accent, #2563eb); font-size: 12px; text-decoration: underline; }
+
+/* Cookie Banner */
+.qora-cookie-banner {
+  position: fixed;
+  z-index: 999995;
+  background: var(--qora-bg);
+  color: var(--qora-text);
+  border: 1px solid var(--qora-border);
+  box-shadow: var(--qora-shadow);
+  padding: 16px 20px;
+}
+.qora-cookie-banner[hidden] { display: none; }
+.qora-layout-bar {
+  bottom: 0; left: 0; right: 0;
+  border-left: 0; border-right: 0; border-bottom: 0;
+}
+.qora-layout-box-left { bottom: 20px; left: 20px; width: 390px; max-width: calc(100vw - 40px); border-radius: 14px; }
+.qora-layout-box-right { bottom: 20px; right: 20px; width: 390px; max-width: calc(100vw - 40px); border-radius: 14px; }
+
+.qora-cookie-body {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.qora-cookie-text { flex: 1 1 320px; }
+.qora-cookie-text strong { display: block; font-size: 15px; margin-bottom: 4px; }
+.qora-cookie-text p { margin: 0; font-size: 13px; color: var(--qora-muted); }
+.qora-cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Cookie Preferences Modal */
+.qora-cookie-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999998;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.qora-cookie-modal-backdrop[hidden] { display: none; }
+.qora-cookie-modal {
+  width: 100%;
+  max-width: 460px;
+  background: var(--qora-bg);
+  color: var(--qora-text);
+  border: 1px solid var(--qora-border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--qora-shadow);
+}
+.qora-cookie-cats { display: flex; flex-direction: column; gap: 10px; }
+.qora-cat-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--qora-border);
+  background: var(--qora-surface);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.qora-cat-row strong { display: block; font-size: 13px; margin-bottom: 2px; }
+.qora-cat-row p { margin: 0; font-size: 12px; color: var(--qora-muted); }
+.qora-cat-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--qora-accent, #2563eb); }
+
+.qora-cookie-revisit {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 999989;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--qora-border);
+  background: var(--qora-bg);
+  box-shadow: var(--qora-shadow);
+  cursor: pointer;
+  font-size: 18px;
+}
+.qora-cookie-revisit[hidden] { display: none; }
+
+.qora-inline-btn {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Reading Guide */
+.qora-reading-guide {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: rgba(212, 175, 55, 0.22);
+  border-top: 2px solid #d4af37;
+  border-bottom: 2px solid #d4af37;
+  pointer-events: none;
+  z-index: 999980;
+}
+
+/* Global Accessibility Modes */
+html.qora-a11y-contrast { filter: contrast(135%) brightness(105%); }
+html.qora-a11y-grayscale { filter: grayscale(100%); }
+html.qora-a11y-contrast.qora-a11y-grayscale { filter: contrast(135%) grayscale(100%); }
+html.qora-a11y-links a { outline: 2px solid #d4af37 !important; text-decoration: underline !important; }
+html.qora-a11y-font body, html.qora-a11y-font body * { font-family: Arial, Helvetica, sans-serif !important; letter-spacing: 0.02em; }
+html.qora-a11y-motion *, html.qora-a11y-motion *::before, html.qora-a11y-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+html.qora-a11y-cursor, html.qora-a11y-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l14 10-6 1.5L15 20l-2.5 1-3-6.5L4 18V2z' fill='%23000' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") 4 2, auto !important;
+}
+
+html.qora-a11y-spacing body, html.qora-a11y-spacing body * {
+  letter-spacing: 0.08em !important;
+  word-spacing: 0.16em !important;
+}
+html.qora-a11y-lh-16 p, html.qora-a11y-lh-16 li, html.qora-a11y-lh-16 span, html.qora-a11y-lh-16 div { line-height: 1.6 !important; }
+html.qora-a11y-lh-19 p, html.qora-a11y-lh-19 li, html.qora-a11y-lh-19 span, html.qora-a11y-lh-19 div { line-height: 1.9 !important; }
+html.qora-a11y-lh-22 p, html.qora-a11y-lh-22 li, html.qora-a11y-lh-22 span, html.qora-a11y-lh-22 div { line-height: 2.2 !important; }
+
+html.qora-a11y-align-left body, html.qora-a11y-align-left p, html.qora-a11y-align-left h1, html.qora-a11y-align-left h2, html.qora-a11y-align-left h3 { text-align: left !important; }
+html.qora-a11y-align-center body, html.qora-a11y-align-center p, html.qora-a11y-align-center h1, html.qora-a11y-align-center h2, html.qora-a11y-align-center h3 { text-align: center !important; }
+html.qora-a11y-align-right body, html.qora-a11y-align-right p, html.qora-a11y-align-right h1, html.qora-a11y-align-right h2, html.qora-a11y-align-right h3 { text-align: right !important; }
+
+html.qora-a11y-dyslexia body, html.qora-a11y-dyslexia body * {
+  font-family: Verdana, Arial, Tahoma, sans-serif !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.12em !important;
+}
+
+html.qora-a11y-hide-img img, html.qora-a11y-hide-img picture, html.qora-a11y-hide-img svg:not(#qora-ac-root svg) {
+  opacity: 0.05 !important;
+}
+
+.qora-tooltip-box {
+  position: fixed;
+  z-index: 999999;
+  background: #111827;
+  color: #ffffff;
+  border: 1px solid #374151;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  max-width: 280px;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.qora-tooltip-box[hidden] { display: none; }
+
+/* Theme WCAG Fixes */
+.qora-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 999999;
+  background: var(--qora-dark, #212121);
+  color: var(--qora-accent, #D4AF37);
+  border: 2px solid var(--qora-accent, #D4AF37);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.qora-skip-link:focus { top: 16px; outline: none; }
+
+html.qora-focus-ring :focus-visible {
+  outline: 2px solid #D4AF37 !important;
+  outline-offset: 2px !important;
+}
+
+/* Blocked Embed Placeholder */
+.qora-embed-placeholder {
+  background: #212121;
+  color: #f5f6f8;
+  border: 1px solid #D4AF37;
+  border-radius: 10px;
+  padding: 24px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 200px;
+}
+.qora-embed-placeholder p { margin: 0; font-size: 13px; color: #d1d5db; max-width: 380px; }

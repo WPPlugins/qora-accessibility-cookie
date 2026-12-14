@@ -1,0 +1,140 @@
+.qora-ac-deact-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 99998;
+}
+
+.qora-ac-deact-modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  z-index: 99999;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.qora-ac-deact-backdrop.is-open,
+.qora-ac-deact-modal.is-open {
+  display: block;
+}
+
+.qora-ac-deact-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: #212121;
+  color: #ffffff;
+  border-bottom: 2px solid #d4af37;
+}
+
+.qora-ac-deact-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qora-ac-deact-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #d4af37;
+  color: #212121;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qora-ac-deact-head h3 {
+  margin: 0;
+  color: #d4af37;
+  font-size: 15px;
+}
+
+.qora-ac-deact-close {
+  background: transparent;
+  border: 0;
+  color: #d1d5db;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.qora-ac-deact-body {
+  padding: 16px 18px;
+}
+
+.qora-ac-deact-desc {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.qora-ac-reason-item {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.qora-ac-reason-details {
+  display: none;
+  margin: 6px 0 6px 22px;
+}
+
+.qora-ac-reason-item.is-selected .qora-ac-reason-details {
+  display: block;
+}
+
+.qora-ac-reason-details textarea {
+  width: 100%;
+  min-height: 58px;
+  font-size: 12px;
+  padding: 6px 8px;
+}
+
+.qora-ac-delete-wrap {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+}
+
+.qora-ac-delete-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.qora-ac-delete-warn {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.qora-ac-deact-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+}
+
+.qora-ac-deact-note {
+  margin: 5px;
+  text-align: center;
+  font-size: 10px;
+  color: #6b7280;
+}
